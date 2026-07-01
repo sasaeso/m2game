@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuyu&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Bebas+Neue&family=Share+Tech&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <title>First web!!</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #D0E7E6;
+    }
+    .header {
+      background-color: #293681;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      font-family: "Yuyu", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      border-radius: 110px 110px 0 0 ;
+      margin-top: 110px;
+    }
+
+    .logo {
+      width: 100px;
+    }
+    .header-link a {
+      color: white;
+      padding: 5px 25px;
+      text-decoration: none;
+      border-radius: 15px;
+      letter-spacing: 1px;
+    }
+    .header-link a:hover {
+      background-color: #95CCDD;
+    }
+    .header-link button {
+      background-color: #95CCDD;
+      color: white;
+      border-radius: 20px;
+      padding: 6px 10px;
+      margin-left: 4px;
+      width: 100px;
+      border: 0;
+      letter-spacing: 1px;
+      font-family: "Bebas Neue", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .header-link button:hover {
+      color: black;
+      background-color: #fff4e1;
+      border: none;
+      width: 200px;
+      height: 50px;
+      margin-right: 0;
+    }
+    .page {
+      background-color: #293681;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+      color: white;
+      font-family: "Yuyu", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      border-radius: 0 0 110px 110px;
+      
+    }
+    .page button {
+      width: 200px;
+      height: 50px;
+      border-radius: 50px;
+      border: none;
+      background-color: #95CCDD;
+      color: black;
+      margin-top: 40px;
+      font-size: 40px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-family: "Yuyu", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .page button:hover {
+      color: black;
+      background-color: #fff4e1;
+      border: none;
+      cursor: pointer;
+      margin-right: 0;
+    }
+
+    .page span {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .image {
+      position: relative;
+      width: 400px;
+      height: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+    }
+
+    .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .gift-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .gift-overlay.opening {
+      pointer-events: all;
+    }
+
+    .fabric {
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      top: -25%;
+      left: -25%;
+      transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .fabric-tl {
+      background: linear-gradient(135deg, #c0392b 0%, #e74c3c 40%, #c0392b 100%);
+      clip-path: polygon(0 0, 55% 0, 45% 100%, 0 100%);
+      transform-origin: top left;
+    }
+
+    .fabric-tr {
+      background: linear-gradient(-135deg, #c0392b 0%, #e74c3c 40%, #c0392b 100%);
+      clip-path: polygon(45% 0, 100% 0, 100% 100%, 55% 100%);
+      transform-origin: top right;
+    }
+
+    .fabric-bl {
+      background: linear-gradient(45deg, #c0392b 0%, #e74c3c 40%, #c0392b 100%);
+      clip-path: polygon(0 0, 45% 0, 55% 100%, 0 100%);
+      transform-origin: bottom left;
+    }
+
+    .fabric-br {
+      background: linear-gradient(-45deg, #c0392b 0%, #e74c3c 40%, #c0392b 100%);
+      clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%);
+      transform-origin: bottom right;
+    }
+
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 100%;
+      background: linear-gradient(90deg, #f1c40f, #f39c12, #f1c40f);
+      z-index: 15;
+      transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(180deg, #f1c40f, #f39c12, #f1c40f);
+      z-index: 15;
+      transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .bow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      z-index: 25;
+      transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .bow-circle {
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #f1c40f, #d4ac0d);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      animation: bowPulse 2s ease-in-out infinite;
+    }
+
+    .bow-circle::before,
+    .bow-circle::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #f1c40f, #d4ac0d);
+      border-radius: 50%;
+      top: 10px;
+    }
+
+    .bow-circle::before {
+      left: -40px;
+      animation: bowLeft 2s ease-in-out infinite;
+    }
+
+    .bow-circle::after {
+      right: -40px;
+      animation: bowRight 2s ease-in-out infinite;
+    }
+
+    .bow-knot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle, #f39c12, #d4ac0d);
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    @keyframes bowPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes bowLeft {
+      0%, 100% { transform: translateX(0) rotate(-10deg); }
+      50% { transform: translateX(-3px) rotate(-15deg); }
+    }
+
+    @keyframes bowRight {
+      0%, 100% { transform: translateX(0) rotate(10deg); }
+      50% { transform: translateX(3px) rotate(15deg); }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #f1c40f, 0 0 15px #f1c40f;
+      opacity: 0;
+      animation: sparkleAnim 1s ease-out forwards;
+      z-index: 30;
+    }
+
+    @keyframes sparkleAnim {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-3px, -3px); }
+      20% { transform: translate(3px, 3px); }
+      30% { transform: translate(-3px, 3px); }
+      40% { transform: translate(3px, -3px); }
+      50% { transform: translate(-2px, 2px); }
+      60% { transform: translate(2px, -2px); }
+      70% { transform: translate(-1px, 1px); }
+      80% { transform: translate(1px, -1px); }
+    }
+
+    .shaking {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .reveal-text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.6s ease 0.8s;
+      background: rgba(0,0,0,0.4);
+      border-radius: 15px;
+    }
+
+    .reveal-text.show {
+      opacity: 1;
+    }
+
+    .reveal-text h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.5rem;
+      color: #f1c40f;
+      text-shadow: 0 0 20px rgba(241, 196, 15, 0.6);
+      margin: 0;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.5s ease 1s;
+    }
+
+    .reveal-text.show h2 {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .reveal-text .game-title {
+      font-family: "Bodoni Moda", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-style: normal;
+      font-size: 60px;
+      background-color: #c0392b;
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 2s linear infinite;
+      margin: 5px 0;
+      transform: scale(0);
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1.2s;
+      
+    }
+
+    .reveal-text.show .game-title {
+      transform: scale(1);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(320px) rotate(720deg); opacity: 0; }
+    }
+
+    .image-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(241, 196, 15, 0.3), transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      animation: glowPulse 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img class="logo" src="logo.png" alt="Logo" />
+    <div class="header-link">
+      <a href="text.html">Home</a>
+      <a href="#">Our shop</a>
+      <a href="#">Contact</a>
+      <button>Sign in</button>
+    </div>
+  </div>
+  <div class="page">
+    <div>
+      <span>Welcome to Sasa Breaking News AGAIN!!</span>
+      <h1>We are revealing the second best game for me this time</h1>
+      <p> And my second best game goes to.............</p>
+      <button id="revealBtn">reveal</button>
+    </div>
+    <div class="image" id="imageFrame">
+      <div class="image-glow"></div>
+      <img src="sekiro.jpg" alt="Game" />
+
+      <div class="reveal-text" id="revealText">
+        <h2>SECOND BEST GAME IS</h2>
+        <div class="game-title">SEKIRO</div>
+      </div>
+
+      <div class="gift-overlay" id="giftOverlay">
+        <div class="fabric fabric-tl" id="fabricTL"></div>
+        <div class="fabric fabric-tr" id="fabricTR"></div>
+        <div class="fabric fabric-bl" id="fabricBL"></div>
+        <div class="fabric fabric-br" id="fabricBR"></div>
+
+        <div class="ribbon-v" id="ribbonV"></div>
+        <div class="ribbon-h" id="ribbonH"></div>
+
+        <div class="bow" id="bow">
+          <div class="bow-circle">
+            <div class="bow-knot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const giftOverlay = document.getElementById('giftOverlay');
+    const fabricTL = document.getElementById('fabricTL');
+    const fabricTR = document.getElementById('fabricTR');
+    const fabricBL = document.getElementById('fabricBL');
+    const fabricBR = document.getElementById('fabricBR');
+    const ribbonV = document.getElementById('ribbonV');
+    const ribbonH = document.getElementById('ribbonH');
+    const bow = document.getElementById('bow');
+    const revealText = document.getElementById('revealText');
+    const imageFrame = document.getElementById('imageFrame');
+
+    let isRevealed = false;
+
+    function createSparkles() {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.style.left = (30 + Math.random() * 40) + '%';
+          sparkle.style.top = (30 + Math.random() * 40) + '%';
+          sparkle.style.animationDelay = Math.random() * 0.3 + 's';
+          giftOverlay.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 1200);
+        }, i * 40);
+      }
+    }
+
+    function createConfetti() {
+      const colors = ['#f1c40f', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#e67e22'];
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '0';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.width = (4 + Math.random() * 6) + 'px';
+          confetti.style.height = (4 + Math.random() * 6) + 'px';
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.animation = `confettiFall ${1.5 + Math.random() * 2}s linear forwards`;
+          imageFrame.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 25);
+      }
+    }
+
+    revealBtn.addEventListener('click', () => {
+      if (isRevealed) return;
+      isRevealed = true;
+
+      giftOverlay.classList.add('opening');
+      imageFrame.classList.add('shaking');
+
+      setTimeout(() => {
+        imageFrame.classList.remove('shaking');
+        createSparkles();
+
+        fabricTL.style.transform = 'translate(-200%, -200%) rotate(-45deg)';
+        fabricTR.style.transform = 'translate(200%, -200%) rotate(45deg)';
+        fabricBL.style.transform = 'translate(-200%, 200%) rotate(45deg)';
+        fabricBR.style.transform = 'translate(200%, 200%) rotate(-45deg)';
+
+        ribbonV.style.transform = 'translateX(-50%) scaleY(0) translateY(-150%)';
+        ribbonH.style.transform = 'translateY(-50%) scaleX(0) translateX(150%)';
+
+        bow.style.transform = 'translate(-50%, -50%) scale(2.5) rotate(360deg)';
+        bow.style.opacity = '0';
+
+        setTimeout(() => {
+          revealText.classList.add('show');
+          createConfetti();
+        }, 600);
+
+        setTimeout(() => {
+          giftOverlay.style.opacity = '0';
+        }, 1500);
+
+      }, 400);
+    });
+  </script>
+</body>
+</html>
